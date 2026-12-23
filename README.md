@@ -29,7 +29,7 @@ Each Part of the Constitution has its own thread colour, and the stitches
 beside a searched article show how closely it matched the question.
 
 **Contents:** [How it works](#how-it-works) · [Setup](#setup) ·
-[Commands](#commands) · [API](#api) · [Tests](#tests) ·
+[Deploy to Vercel](#deploy-to-vercel) · [Commands](#commands) · [API](#api) · [Tests](#tests) ·
 [Eval results](#eval-results) · [Security](#security) ·
 [Known limitations](#known-limitations)
 
@@ -189,6 +189,25 @@ Then open <http://localhost:3000>.
 bdlaws.minlaw.gov.bd (Act 367). The first run also downloads the embedding
 model (about 65 MB) into `backend/.cache/`.
 
+## Deploy to Vercel
+
+[vercel.json](vercel.json) deploys both parts as one project on one domain:
+the web app at `/` and the API at `/api`. This uses
+[Vercel Services](https://vercel.com/docs/services), which is in beta.
+
+1. Run `make ingest` on your computer first. The deployed site reads the same
+   database, so the Constitution must already be in it.
+2. Import the repository in Vercel and keep the root directory as it is.
+3. Add two environment variables, `DATABASE_URL` and `EXPLABS_API_KEY`, with
+   the values you use locally. Leave `ADMIN_TOKEN` out.
+4. Deploy, then open `/api/health` on your new domain. It should say
+   `"status": "ok"`.
+
+The deployed site is read-only: visitors can ask questions, but uploading and
+deleting are off, because there is no sign-in and no disk to keep files on. A
+file you add on your computer is used by the deployed site too, and its name
+and text become public there.
+
 ## Commands
 
 Run these from the repo root. `make` on its own lists them.
@@ -228,7 +247,7 @@ curl -X POST http://127.0.0.1:8000/ingest -H "X-Admin-Token: $ADMIN_TOKEN"
 
 ## Tests
 
-`make test` runs 81 pytest tests. They need no database and no model: the
+`make test` runs 87 pytest tests. They need no database and no model: the
 code that would call them gets stand-ins instead.
 
 - **Parser**: the Constitution's articles, Parts and Chapters, inserted
@@ -298,8 +317,9 @@ it as a regression check rather than a benchmark.
   git-ignored. File type, size and name are checked on upload.
 - **Questions are stored.** Every question and answer goes into the
   `chat_logs` table of your database.
-- **It is built to run locally.** There is no sign-in, so don't put the API
-  on the public internet without adding authentication.
+- **There is no sign-in.** On Vercel, uploads, deletes and `POST /ingest` are
+  therefore off. Hosting the API anywhere else? Set `SERVERLESS=true` or add
+  authentication first.
 
 If a key ever ends up in a commit, replace the key. Deleting the file is not
 enough, because it stays in the git history.

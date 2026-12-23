@@ -49,7 +49,9 @@ async def lifespan(app: FastAPI):
     applied = await run_migrations(engine)  # also runs CREATE EXTENSION vector
     log.info("Migrations applied this start: %s", applied or "none (up to date)")
     await ensure_vector_table(engine, pg_engine, settings)
-    if interrupted := await fail_interrupted(engine):
+    # Serverless copies start all the time and never ingest. One of them must not
+    # mark a file as failed while your own computer is still processing it.
+    if not settings.SERVERLESS and (interrupted := await fail_interrupted(engine)):
         log.warning("%d upload(s) were cut off by the last restart; marked failed", interrupted)
 
     # Loading the embedding model takes a moment, so do it once, here.

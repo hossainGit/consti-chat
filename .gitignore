@@ -18,6 +18,7 @@ __pycache__/
 
 # --- embedding model cache (FastEmbed downloads ONNX models here) ---
 .cache/
+backend/model_cache/
 fastembed_cache/
 
 # --- user uploads (may contain private documents) ---

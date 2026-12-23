@@ -10,6 +10,9 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:800
   "",
 );
 
+/** Off on the public site, where the backend refuses uploads and deletes. */
+export const UPLOADS_ENABLED = process.env.NEXT_PUBLIC_UPLOADS_ENABLED !== "false";
+
 /** One retrieved passage, as the `sources` event sends it. */
 export type Source = {
   citation: string; // the label used in the answer, e.g. "Art. 27"
@@ -53,7 +56,9 @@ async function send(path: string, init: RequestInit = {}): Promise<Response> {
     if (init.signal?.aborted) throw error; // the caller cancelled: not a failure
     throw new ApiError(
       0,
-      `Can't reach the ConstiChat server at ${API_URL}. Start the backend and try again.`,
+      API_URL.startsWith("/") // the deployed site: visitors can't start a backend
+        ? "Can't reach ConstiChat. Check your internet connection and try again."
+        : `Can't reach the ConstiChat server at ${API_URL}. Start the backend and try again.`,
     );
   }
 }

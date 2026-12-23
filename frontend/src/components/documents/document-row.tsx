@@ -5,7 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { CloseIcon, TrashIcon } from "@/components/icons";
 import { Stitch } from "@/components/stitch";
 import { Button } from "@/components/ui/button";
-import { ApiError, type DocumentInfo } from "@/lib/api";
+import { ApiError, UPLOADS_ENABLED, type DocumentInfo } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const DATE = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -100,7 +100,7 @@ export function DocumentRow({ doc, onDelete }: Props) {
       meta={meta}
       status={doc.status}
       actions={
-        doc.uploaded && (
+        UPLOADS_ENABLED && doc.uploaded && (
           <Button
             ref={trashButton}
             variant="ghost"

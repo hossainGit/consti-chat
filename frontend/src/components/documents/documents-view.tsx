@@ -13,6 +13,7 @@ import {
   listDocuments,
   MAX_UPLOAD_MB,
   UPLOAD_TYPES,
+  UPLOADS_ENABLED,
   uploadDocument,
   type DocumentInfo,
 } from "@/lib/api";
@@ -97,11 +98,12 @@ export function DocumentsView() {
         <div className="max-w-[42rem] pt-[9vh] lg:ml-16">
           <h1 className="font-serif text-5xl">Documents</h1>
           <p className="mt-5 text-pretty text-muted-foreground">
-            ConstiChat answers from the documents below. Add your own files to ask about them
-            alongside the Constitution; answers cite them by name.
+            ConstiChat answers from the documents below.
+            {UPLOADS_ENABLED &&
+              " Add your own files to ask about them alongside the Constitution; answers cite them by name."}
           </p>
 
-          <DropZone onFiles={addFiles} className="mt-10" />
+          {UPLOADS_ENABLED && <DropZone onFiles={addFiles} className="mt-10" />}
 
           <section aria-label="Documents" className="mt-10">
             {loadError && (
@@ -133,7 +135,7 @@ export function DocumentsView() {
                     <DocumentRow key={doc.id} doc={doc} onDelete={remove} />
                   ))}
                 </ul>
-                {docs.length === 0 && uploads.length === 0 && (
+                {UPLOADS_ENABLED && docs.length === 0 && uploads.length === 0 && (
                   <p className="mt-4 text-sm text-pretty text-muted-foreground">
                     Add a file above, or load the Constitution with{" "}
                     <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs">make ingest</code>.

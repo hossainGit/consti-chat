@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     CHUNK_OVERLAP_TOKENS: int = 60
 
     # --- API behaviour ---
+    # True on Vercel (set by vercel_app.py). The site is then public and has no
+    # disk of its own, so uploads and deletes are off and /health says less.
+    SERVERLESS: bool = False
     ADMIN_TOKEN: SecretStr = SecretStr("")
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
     CHAT_RATE_LIMIT_PER_MINUTE: int = 5

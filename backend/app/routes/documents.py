@@ -78,6 +78,12 @@ class IngestResult(BaseModel):
     documents: list[IngestedFile]
 
 
+def require_uploads_enabled() -> None:
+    """The public site is read-only: there is no sign-in, so anyone could change it."""
+    if get_settings().SERVERLESS:
+        raise HTTPException(403, "Documents can't be added or removed on the public site.")
+
+
 # --- GET /documents ---------------------------------------------------------
 
 
@@ -90,7 +96,7 @@ async def get_documents(request: Request) -> list[DocumentOut]:
 # --- POST /documents/upload --------------------------------------------------
 
 
-@router.post("/documents/upload", status_code=202)
+@router.post("/documents/upload", status_code=202, dependencies=[Depends(require_uploads_enabled)])
 async def upload_document(
     request: Request, background: BackgroundTasks, file: Annotated[UploadFile, File()]
 ) -> DocumentOut:
@@ -156,7 +162,9 @@ async def ingest_upload(app, path: Path, title: str) -> None:
 # --- DELETE /documents/{id} --------------------------------------------------
 
 
-@router.delete("/documents/{document_id}", status_code=204)
+@router.delete(
+    "/documents/{document_id}", status_code=204, dependencies=[Depends(require_uploads_enabled)]
+)
 async def remove_document(document_id: uuid.UUID, request: Request) -> None:
     settings = get_settings()
     state = request.app.state

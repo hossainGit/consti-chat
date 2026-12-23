@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from app.config import get_settings
 from app.limits import AnswerCache, RateLimiter
 from app.rag.chain import ChatTurn, RagChain
 from app.rag.prompts import NO_DOCUMENTS_ANSWER
@@ -54,9 +55,11 @@ class ChatRequest(BaseModel):
 
 
 def client_ip(request: Request) -> str:
-    # The direct peer address. Behind a reverse proxy you would read
-    # X-Forwarded-For instead, but only from a proxy you trust: anyone can
-    # send that header and pretend to be someone else.
+    # On Vercel every request arrives through its proxy, which puts the visitor's
+    # address in X-Real-IP (and overwrites a faked one). Anywhere else anyone
+    # could send that header, so use the direct peer address.
+    if get_settings().SERVERLESS and (ip := request.headers.get("x-real-ip")):
+        return ip
     return request.client.host if request.client else "unknown"
 
 
@@ -91,9 +94,7 @@ async def chat(body: ChatRequest, request: Request) -> AsyncIterable[ServerSentE
     cached = cache.get(question) if use_cache else None
     if cached:
         info = done_info(started, question, cached=True)
-        run_in_background(
-            save_chat_log(state.engine, question, cached.answer, cached.sources, info["latency_ms"])
-        )
+        await log_chat(state.engine, question, cached.answer, cached.sources, info["latency_ms"])
         yield ServerSentEvent(event="token", data=cached.answer)
         yield ServerSentEvent(event="sources", data=cached.sources)
         yield ServerSentEvent(event="done", data=info)
@@ -132,9 +133,7 @@ async def chat(body: ChatRequest, request: Request) -> AsyncIterable[ServerSentE
     info = done_info(started, standalone, cached=False)
     if use_cache and chunks and answer:
         cache.put(question, answer, sources)
-    # Saving takes a database round trip; do it in the background so the
-    # "done" event is not delayed by it.
-    run_in_background(save_chat_log(state.engine, question, answer, sources, info["latency_ms"]))
+    await log_chat(state.engine, question, answer, sources, info["latency_ms"])
     log.info(
         "chat: %d sources; retrieval %d ms, first token %s ms, total %d ms",
         len(sources),
@@ -155,6 +154,20 @@ def done_info(started: float, standalone: str, *, cached: bool) -> dict:
 
 def error_event(status: int, message: str) -> ServerSentEvent:
     return ServerSentEvent(event="error", data={"status": status, "message": message})
+
+
+async def log_chat(*row) -> None:
+    """Save the chat log, in the background where that is possible.
+
+    Saving takes a database round trip, which should not delay the "done"
+    event. Vercel can pause a function once its response ends, though, so
+    there we wait (the database is close by, so it is quick).
+    """
+    saving = save_chat_log(*row)
+    if get_settings().SERVERLESS:
+        await saving
+    else:
+        run_in_background(saving)
 
 
 async def save_chat_log(

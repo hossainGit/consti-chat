@@ -20,6 +20,8 @@ async def health(request: Request) -> JSONResponse:
         _check_database(request), _check_gateway(request.app.state.http)
     )
     ok = database["ok"] and gateway["ok"]
+    if settings.SERVERLESS:  # public: no key prefix, versions or error details
+        database, gateway = {"ok": database["ok"]}, {"ok": gateway["ok"]}
     body = {
         "status": "ok" if ok else "degraded",
         "database": database,
