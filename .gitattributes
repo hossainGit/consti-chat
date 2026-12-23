@@ -1,0 +1,5 @@
+# Same line endings on every system.
+* text=auto eol=lf
+
+# Source text: keep it byte for byte.
+data/raw/* -text

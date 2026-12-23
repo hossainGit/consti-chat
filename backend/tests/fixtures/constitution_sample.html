@@ -1,0 +1,55 @@
+<!-- A tiny, hand-written imitation of the bdlaws print view.
+     It reproduces the quirks the parser must handle:
+     * the invocation in a separate centred block, the preamble in div.row.lineremove
+     * Part/Chapter headings nested inside the first article row of that Part/Chapter
+     * footnote markers (span.footnote with a title) before "[2A."
+     * clauses separated by empty div.clbr blocks
+     * an omitted provision whose number is only in its footnote
+     * a zero-width character inside a word -->
+<html><body>
+<div class="row"><div class="text-center act-role-style"><strong><div>
+  <span class="footnote" title="Invocation note."><span class="word-formet"><sup class="en">1</sup></span></span>[BISMILLAH</div></strong></div></div>
+<div class="row lineremove"><div class="col-md-12">
+  <p>(In the name of the Creator.)]</p>
+  <p><strong>PREAMBLE</strong></p>
+  <p>We, the people, having proclaimed our independence through
+  <span class="footnote" title="Preamble wording note."><span class="word-formet"><sup class="en">2</sup></span></span>[a historic struggle], adopt this Constitution.</p>
+</div></div>
+
+<div class="row lineremoves">
+  <div class="act-part-group head">
+    <p class="act-part-no"><a href="#">Part I</a></p>
+    <p class="act-part-name"><a href="#">THE REPUBLIC</a></p>
+  </div>
+  <div class="col-sm-3 txt-head">The Republic</div>
+  <div class="col-sm-9 txt-details">1. Bangladesh is a unitary, independent, sovereign Republic.</div>
+</div>
+
+<div class="row lineremoves">
+  <div class="col-sm-3 txt-head">The state religion</div>
+  <div class="col-sm-9 txt-details"><span class="footnote" title="Article 2A was substituted by the Fifteenth Amendment."><span class="word-formet"><sup class="en"><a href="1">5</a></sup></span></span>[2A. The state religion of the Republic is Islam.]</div>
+</div>
+
+<div class="row lineremoves">
+  <div class="act-part-group head">
+    <p class="act-part-no"><span class="footnote" title="Part note."><sup class="en">9</sup></span>Part IV</p>
+    <p class="act-part-name">THE EXECUTIVE</p>
+  </div>
+  <div class="act-chapter-group">
+    <p class="act-chapter-no">Chapter I</p>
+    <p class="act-chapter-name">THE PRESIDENT</p>
+  </div>
+  <div class="col-sm-3 txt-head">The President</div>
+  <div class="col-sm-9 txt-details">48. (1) There shall be a Pres&#8203;ident of Bangladesh.<div class="clbr"> </div><div class="na"> </div>	(2) The President shall act on advice.</div>
+</div>
+
+<div class="row lineremoves">
+  <div class="col-sm-3 txt-head">[OMITTED]</div>
+  <div class="col-sm-9 txt-details"><span class="footnote" title="Article 58A was omitted by the Fifteenth Amendment."><sup class="en">20</sup></span>[***]</div>
+</div>
+
+<div class="row lineremoves">
+  <div class="col-sm-3 txt-head">Executive authority</div>
+  <div class="col-sm-9 txt-details">55. The executive power shall be exercised by the Prime Minister.</div>
+</div>
+</body></html>

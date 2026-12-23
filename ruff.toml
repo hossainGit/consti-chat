@@ -1,0 +1,6 @@
+# One set of lint rules for backend/ and scripts/, whichever folder ruff runs from.
+# The rules themselves live in backend/pyproject.toml.
+extend = "backend/pyproject.toml"
+
+[lint.isort]
+known-first-party = ["app"]

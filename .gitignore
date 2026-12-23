@@ -1,0 +1,45 @@
+# --- secrets: never commit these ---
+.env
+.env.*
+!.env.example
+.explabs.env
+*.pem
+*.key
+*.p12
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- embedding model cache (FastEmbed downloads ONNX models here) ---
+.cache/
+fastembed_cache/
+
+# --- user uploads (may contain private documents) ---
+data/uploads/*
+!data/uploads/.gitkeep
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- logs, coverage, deploy tools ---
+*.log
+.coverage
+htmlcov/
+coverage/
+.vercel/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

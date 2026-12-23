@@ -1,0 +1,25 @@
+{"id": 1, "kind": "paraphrase", "question": "What is the state religion of Bangladesh, and do other religions get equal status?", "expected_articles": ["2A"]}
+{"id": 2, "kind": "paraphrase", "question": "Can Parliament change the basic provisions of the Constitution?", "expected_articles": ["7B", "142"]}
+{"id": 3, "kind": "paraphrase", "question": "Can the state treat a citizen differently because of their religion, caste or sex?", "expected_articles": ["28"]}
+{"id": 4, "kind": "paraphrase", "question": "Can the police keep someone locked up without telling them why they were arrested?", "expected_articles": ["33"]}
+{"id": 5, "kind": "paraphrase", "question": "Within how many hours must an arrested person be taken to a magistrate?", "expected_articles": ["33"]}
+{"id": 6, "kind": "paraphrase", "question": "Is forced labour allowed in Bangladesh?", "expected_articles": ["34"]}
+{"id": 7, "kind": "paraphrase", "question": "Can a person be prosecuted and punished twice for the same offence?", "expected_articles": ["35"]}
+{"id": 8, "kind": "paraphrase", "question": "Is freedom of the press guaranteed?", "expected_articles": ["39"]}
+{"id": 9, "kind": "named", "question": "What do Articles 27 and 29 guarantee?", "expected_articles": ["27", "29"]}
+{"id": 10, "kind": "paraphrase", "question": "Can the government take away someone's land or property?", "expected_articles": ["42"]}
+{"id": 11, "kind": "paraphrase", "question": "Is the privacy of letters and other private communication protected?", "expected_articles": ["43"]}
+{"id": 12, "kind": "paraphrase", "question": "How can a citizen go to court if their fundamental rights are violated?", "expected_articles": ["44", "102"]}
+{"id": 13, "kind": "paraphrase", "question": "Who appoints the Chief Justice?", "expected_articles": ["95"]}
+{"id": 14, "kind": "paraphrase", "question": "Until what age can a Supreme Court judge stay in office?", "expected_articles": ["96"]}
+{"id": 15, "kind": "paraphrase", "question": "How many years does a President serve in one term?", "expected_articles": ["50"]}
+{"id": 16, "kind": "paraphrase", "question": "Can the President pardon a convicted criminal or reduce a sentence?", "expected_articles": ["49"]}
+{"id": 17, "kind": "paraphrase", "question": "How can Parliament remove the President for violating the Constitution or for misconduct?", "expected_articles": ["52"]}
+{"id": 18, "kind": "paraphrase", "question": "Who commands the army, navy and air force?", "expected_articles": ["61"]}
+{"id": 19, "kind": "paraphrase", "question": "What happens to an MP who votes in Parliament against the party that nominated them?", "expected_articles": ["70"]}
+{"id": 20, "kind": "paraphrase", "question": "How old do you have to be to register as a voter?", "expected_articles": ["122"]}
+{"id": 21, "kind": "paraphrase", "question": "Who appoints the Chief Election Commissioner?", "expected_articles": ["118"]}
+{"id": 22, "kind": "paraphrase", "question": "Can the President make laws while Parliament is dissolved or not sitting?", "expected_articles": ["93"]}
+{"id": 23, "kind": "paraphrase", "question": "When can a state of emergency be declared, and which rights can be suspended during it?", "expected_articles": ["141A", "141B", "141C"]}
+{"id": 24, "kind": "named", "question": "What does Art. 18A require the State to do?", "expected_articles": ["18A"]}
+{"id": 25, "kind": "unanswerable", "question": "What is the population of Dhaka today?", "expected_articles": []}
